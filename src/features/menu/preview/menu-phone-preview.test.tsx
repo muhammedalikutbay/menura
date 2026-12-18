@@ -11,7 +11,7 @@ describe("MenuPhonePreview", () => {
     expect(html).toContain('role="region"');
     expect(html).toContain('aria-label="Örnek menü önizlemesi"');
     expect(html).toContain("Lezzet Durağı");
-    for (const name of ["Domates Çorbası", "Çıtır Tavuk", "Humus", "Antrikot Izgara", "Somon Izgara", "Tiramisu", "Sıcak Brownie"]) {
+    for (const name of ["Domates Çorbası", "Çıtır Tavuk", "Parmesanlı Patates", "Antrikot Izgara", "Somon Izgara", "Tiramisu", "Sıcak Brownie"]) {
       expect(html).toContain(name);
     }
     expect(html).toContain("Öne çıkanlar");
@@ -53,7 +53,7 @@ describe("MenuView page mode", () => {
   it("keeps links, landmark and h1 of the public page", () => {
     expect(html).toContain("<main");
     expect(html).toContain("<h1");
-    expect(html).toContain('href="tel:+903625550123"');
+    expect(html).toContain('href="tel:+905550000000"');
     expect(html).toMatch(/<a[^>]*href="#s-sample-baslangiclar"/);
     expect(html).not.toContain("data-menu-root");
     expect(html).not.toContain("Örnek menü önizlemesi");

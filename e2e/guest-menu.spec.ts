@@ -16,10 +16,10 @@ test.describe("guest menu", () => {
     await page.getByRole("button", { name: "Menüde ara" }).click();
     await page.getByRole("searchbox").fill("izgara");
     await expect(page.getByText(/\d+ sonuç/)).toBeVisible();
-    await expect(page.getByRole("button", { name: "Izgara Kuşkonmaz" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Somon Izgara" })).toBeVisible();
 
-    await page.getByRole("button", { name: "Izgara Kuşkonmaz" }).first().click();
-    const sheet = page.getByRole("dialog", { name: "Izgara Kuşkonmaz" });
+    await page.getByRole("button", { name: "Somon Izgara" }).first().click();
+    const sheet = page.getByRole("dialog", { name: "Somon Izgara" });
     await expect(sheet).toBeVisible();
     await expect(sheet.getByText("Alerjen bilgisi")).toBeVisible();
     expect(cspViolations).toEqual([]);

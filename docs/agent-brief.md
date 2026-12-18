@@ -1,7 +1,7 @@
 # Brief for implementation subagents
 
-You are implementing one task in the Menura repo (`C:\Users\Kutbay\Desktop\menura`; in Bash use
-`/c/Users/Kutbay/Desktop/menura`). Other agents work in the same tree at the same time on other
+You are implementing one task in the Menura repo (`D:\Projects\menura`; in Bash use
+`/d/Projects/menura`). Other agents work in the same tree at the same time on other
 folders.
 
 ## Before writing code

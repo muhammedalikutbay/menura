@@ -4,7 +4,7 @@ Menura, restoran ve kafelerin dakikalar içinde dijital menü oluşturup QR kodl
 paylaşmasını sağlayan çok kiracılı (multi-tenant) bir web uygulamasıdır. İşletme sahibi panelden
 menüsünü yönetir; misafir masadaki QR kodu okuttuğunda menüyü `/m/<restoran>` adresinde anında görür.
 
-**Demo menü:** `/m/demo` · **Mimari:** [docs/architecture.md](docs/architecture.md) · **Yayınlama:** [docs/deployment.md](docs/deployment.md)
+**Demo:** [Demoyu dene](#demo) · **Demo menü:** `/m/demo` · **Mimari:** [docs/architecture.md](docs/architecture.md) · **Yayınlama:** [docs/deployment.md](docs/deployment.md)
 
 ## Özellikler
 
@@ -29,6 +29,15 @@ menüsünü yönetir; misafir masadaki QR kodu okuttuğunda menüyü `/m/<restor
 **Tanıtım sayfası** (`/`)
 - Menü bileşenlerinin gerçek misafir görünümüyle çalışan 3D telefon önizlemesi (örnek veriyle)
 
+## Demo
+
+Tanıtım sayfasındaki **Demoyu dene** düğmesi kayıt istemeden, tek tıkla hazır bir restoranın (Lezzet Durağı:
+logo, kapak, tam menü ve her ürün için fotoğraf) paneline götürür. Her ziyaretçi `demo` şablon restoranının
+özel bir kopyasını alır; kimse başkasının demosunu bozamaz. Kopyalar `DEMO_TTL_HOURS` (24 saat) sonra silinir;
+panelin üstündeki şeritteki **Demoyu bitir** ile hemen silinebilir. Demo için `npm run db:seed` ile `demo`
+restoranı oluşturulmuş ve yayında olmalıdır; yoksa site demo düğmelerini göstermez. `/register` sayfası
+bağlantılardan kaldırıldı, ancak adresi yazarak hâlâ çalışır.
+
 ## Teknoloji
 
 Next.js 16 (App Router, Server Actions) · React 19 · TypeScript · Tailwind CSS 4 · Radix UI ·
@@ -46,7 +55,7 @@ npm run db:seed     # migration'ları uygular ve /m/demo restoranını oluşturu
 npm run dev         # http://localhost:3000
 ```
 
-Kayıt olup restoranınızı oluşturun; panel `/dashboard` adresindedir. E-posta doğrulama ve şifre
+Demoyu deneyin ya da `/register` adresinden kayıt olup restoranınızı oluşturun; panel `/dashboard` adresindedir. E-posta doğrulama ve şifre
 sıfırlamayı yerelde denemek için `.env.local` içine `EMAIL_TRANSPORT=console` yazın; e-postalar
 gönderilmez, bağlantılar sunucu konsoluna yazılır.
 

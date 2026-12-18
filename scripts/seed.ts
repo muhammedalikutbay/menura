@@ -1,34 +1,68 @@
 /**
- * Creates (or recreates with --reset) the public demo restaurant at /m/demo.
- * Images are fetched from Unsplash once and cached under .data/seed-images; the seed
- * still succeeds offline, just without images.
+ * Creates (or recreates with --reset) the demo template restaurant "Lezzet Durağı" (slug `demo`).
+ * Every demo visitor gets a private copy of it. All content lives in `scripts/demo/`
+ * (menu.json plus WebP images); nothing is fetched from the network, and a missing or
+ * invalid file aborts the run before anything is written.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { createHash, randomBytes } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { eq } from "drizzle-orm";
+import { z } from "zod";
 import { createDatabase } from "../src/db/client";
 import { runMigrations } from "../src/db/migrate";
 import * as s from "../src/db/schema";
+import { DEMO_SLUG } from "../src/features/demo/config";
 import { processImage } from "../src/features/media/process-image";
-import seedData from "./seed-data.json" with { type: "json" };
+import { ALLERGEN_CODES, DIETARY_TAG_CODES } from "../src/lib/menu-attributes";
 
-const DEMO_SLUG = "demo";
-const IMAGE_CACHE_DIR = ".data/seed-images";
-const DEMO_COVER = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1600";
+const DEMO_DIR = fileURLToPath(new URL("./demo/", import.meta.url));
 
-type SeedProduct = { name: string; description: string | null; price: number; image: string | null };
+const imageFile = z.string().regex(/^[a-z0-9-]+\.webp$/, "must be a lowercase kebab-case .webp file name");
+const photo = z.object({ image: imageFile, source: z.url() });
 
-/** Allergens and tags per demo category, so the demo shows those features. */
-const CATEGORY_ATTRIBUTES: Record<string, { allergens: string[]; tags: string[] }> = {
-  "Başlangıçlar": { allergens: ["gluten", "milk"], tags: [] },
-  "Ana Yemekler": { allergens: ["milk"], tags: ["chef_choice"] },
-  "Burgerler": { allergens: ["gluten", "milk", "eggs", "sesame", "mustard"], tags: [] },
-  "Pizzalar": { allergens: ["gluten", "milk"], tags: ["vegetarian"] },
-  "Tatlılar": { allergens: ["gluten", "milk", "eggs", "nuts"], tags: ["vegetarian"] },
-  "Soğuk İçecekler": { allergens: [], tags: ["vegan", "gluten_free"] },
-  "Sıcak İçecekler": { allergens: ["milk"], tags: ["vegetarian", "gluten_free"] },
-  "Çocuk Menüsü": { allergens: ["gluten", "milk", "eggs"], tags: [] },
-};
+const productSchema = z
+  .object({
+    name: z.string().min(1).max(120),
+    description: z.string().min(1).max(500),
+    price: z.number().int().positive(),
+    discountPrice: z.number().int().positive().nullable(),
+    ...photo.shape,
+    prepTime: z.string().min(1).max(40),
+    calories: z.number().int().nonnegative().nullable(),
+    allergens: z.array(z.enum(ALLERGEN_CODES)),
+    tags: z.array(z.enum(DIETARY_TAG_CODES)),
+    isFeatured: z.boolean(),
+    isAvailable: z.boolean(),
+  })
+  .refine((p) => p.discountPrice === null || p.discountPrice < p.price, {
+    message: "discountPrice must be lower than price",
+  });
+
+const menuSchema = z.object({
+  restaurant: z.object({
+    name: z.string().min(1),
+    description: z.string().min(1),
+    address: z.string().min(1),
+    phone: z.string().min(1),
+    instagram: z.string().nullable(),
+    wifiName: z.string().min(1),
+    wifiPassword: z.string().min(1),
+    themeColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    logo: imageFile,
+    cover: photo,
+  }),
+  categories: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        description: z.string().min(1),
+        ...photo.shape,
+        products: z.array(productSchema).min(1),
+      }),
+    )
+    .min(1),
+});
 
 const url = process.env.DATABASE_URL;
 const db = createDatabase(url);
@@ -40,115 +74,108 @@ if (existing && !reset) {
   console.info("Demo restaurant already exists. Use --reset to recreate it.");
   process.exit(0);
 }
-if (existing) {
-  await db.delete(s.user).where(eq(s.user.id, existing.ownerId));
+
+// Validate everything and decode every image before touching the database.
+const menu = menuSchema.parse(JSON.parse(await readFile(new URL("./demo/menu.json", import.meta.url), "utf8")));
+const imageFiles = new Set<string>([menu.restaurant.logo, menu.restaurant.cover.image]);
+for (const category of menu.categories) {
+  imageFiles.add(category.image);
+  for (const product of category.products) imageFiles.add(product.image);
+}
+const processed = new Map<string, Awaited<ReturnType<typeof processImage>>>();
+for (const file of imageFiles) {
+  processed.set(file, await processImage(await readFile(`${DEMO_DIR}images/${file}`)));
 }
 
-await mkdir(IMAGE_CACHE_DIR, { recursive: true });
+await db.transaction(async (tx) => {
+  if (existing) {
+    // Visitor copies reference the template's media, so they go first; deleting the template owner
+    // then cascades to the template's restaurant, categories, products and media.
+    await tx.delete(s.user).where(eq(s.user.isAnonymous, true));
+    await tx.delete(s.user).where(eq(s.user.id, existing.ownerId));
+  }
 
-async function loadImage(source: string | null): Promise<Buffer | null> {
-  if (!source) return null;
-  const file = `${IMAGE_CACHE_DIR}/${createHash("sha1").update(source).digest("hex")}.bin`;
-  try {
-    return await readFile(file);
-  } catch {
-    try {
-      const response = await fetch(source, { signal: AbortSignal.timeout(15_000) });
-      if (!response.ok) return null;
-      const buffer = Buffer.from(await response.arrayBuffer());
-      await writeFile(file, buffer);
-      return buffer;
-    } catch {
-      return null;
+  // The demo owner has no credential account, so nobody can sign in as it.
+  const ownerId = crypto.randomUUID();
+  await tx.insert(s.user).values({
+    id: ownerId,
+    name: "Menura Demo",
+    email: `demo+${randomBytes(4).toString("hex")}@menura.invalid`,
+    emailVerified: true,
+  });
+
+  const [demo] = await tx
+    .insert(s.restaurant)
+    .values({
+      ownerId,
+      slug: DEMO_SLUG,
+      name: menu.restaurant.name,
+      description: menu.restaurant.description,
+      address: menu.restaurant.address,
+      phone: menu.restaurant.phone,
+      instagram: menu.restaurant.instagram,
+      wifiName: menu.restaurant.wifiName,
+      wifiPassword: menu.restaurant.wifiPassword,
+      themeColor: menu.restaurant.themeColor,
+      isPublished: true,
+    })
+    .returning();
+  if (!demo) throw new Error("Demo restaurant could not be created.");
+
+  const mediaIds = new Map<string, string>();
+  async function storeImage(file: string): Promise<string> {
+    const cached = mediaIds.get(file);
+    if (cached) return cached;
+    const image = processed.get(file);
+    if (!image) throw new Error(`Image not loaded: ${file}`);
+    const [row] = await tx.insert(s.media).values({ restaurantId: demo!.id, ...image }).returning({ id: s.media.id });
+    if (!row) throw new Error(`Image could not be stored: ${file}`);
+    mediaIds.set(file, row.id);
+    return row.id;
+  }
+
+  await tx
+    .update(s.restaurant)
+    .set({
+      logoMediaId: await storeImage(menu.restaurant.logo),
+      coverMediaId: await storeImage(menu.restaurant.cover.image),
+    })
+    .where(eq(s.restaurant.id, demo.id));
+
+  for (const [categoryIndex, category] of menu.categories.entries()) {
+    const [created] = await tx
+      .insert(s.category)
+      .values({
+        restaurantId: demo.id,
+        name: category.name,
+        description: category.description,
+        imageMediaId: await storeImage(category.image),
+        position: categoryIndex,
+      })
+      .returning({ id: s.category.id });
+    if (!created) throw new Error(`Category could not be created: ${category.name}`);
+
+    for (const [productIndex, product] of category.products.entries()) {
+      await tx.insert(s.product).values({
+        restaurantId: demo.id,
+        categoryId: created.id,
+        name: product.name,
+        description: product.description,
+        imageMediaId: await storeImage(product.image),
+        priceMinor: product.price * 100,
+        discountPriceMinor: product.discountPrice === null ? null : product.discountPrice * 100,
+        isAvailable: product.isAvailable,
+        isFeatured: product.isFeatured,
+        position: productIndex,
+        prepTime: product.prepTime,
+        calories: product.calories,
+        allergens: product.allergens,
+        tags: product.tags,
+      });
     }
   }
-}
-
-const mediaIds = new Map<string, string>();
-async function storeImage(restaurantId: string, source: string | null): Promise<string | null> {
-  if (!source) return null;
-  const cached = mediaIds.get(source);
-  if (cached) return cached;
-  const raw = await loadImage(source);
-  if (!raw) return null;
-  try {
-    const image = await processImage(raw);
-    const [row] = await db
-      .insert(s.media)
-      .values({ restaurantId, ...image })
-      .returning({ id: s.media.id });
-    if (!row) return null;
-    mediaIds.set(source, row.id);
-    return row.id;
-  } catch {
-    return null;
-  }
-}
-
-// The demo owner has no credential account, so nobody can sign in as it.
-const ownerId = crypto.randomUUID();
-await db.insert(s.user).values({
-  id: ownerId,
-  name: "Menura Demo",
-  email: `demo+${randomBytes(4).toString("hex")}@menura.invalid`,
-  emailVerified: true,
 });
 
-const [demo] = await db
-  .insert(s.restaurant)
-  .values({
-    ownerId,
-    slug: DEMO_SLUG,
-    name: "Lezzet Durağı",
-    description: "Mahallenin sıcak mutfağı: güne kahvaltıyla başlar, akşamı ızgarayla kapatır.",
-    phone: "+90 362 000 00 00",
-    address: "Atakum, Samsun",
-    instagram: "menura",
-    isPublished: true,
-  })
-  .returning();
-if (!demo) throw new Error("Demo restaurant could not be created.");
-
-const coverMediaId = await storeImage(demo.id, DEMO_COVER);
-if (coverMediaId) await db.update(s.restaurant).set({ coverMediaId }).where(eq(s.restaurant.id, demo.id));
-
-let imageCount = 0;
-for (const [categoryIndex, seedCategory] of seedData.entries()) {
-  const [created] = await db
-    .insert(s.category)
-    .values({
-      restaurantId: demo.id,
-      name: seedCategory.name,
-      description: seedCategory.description,
-      imageMediaId: await storeImage(demo.id, seedCategory.image),
-      position: categoryIndex,
-    })
-    .returning({ id: s.category.id });
-  if (!created) continue;
-
-  const attributes = CATEGORY_ATTRIBUTES[seedCategory.name] ?? { allergens: [], tags: [] };
-  const seedProducts = seedCategory.products as SeedProduct[];
-  // Feature the first product that has a photo, so the "Öne çıkanlar" strip looks complete.
-  const featuredIndex = seedProducts.findIndex((p) => p.image);
-  for (const [productIndex, seedProduct] of seedProducts.entries()) {
-    const imageMediaId = await storeImage(demo.id, seedProduct.image);
-    if (imageMediaId) imageCount++;
-    await db.insert(s.product).values({
-      restaurantId: demo.id,
-      categoryId: created.id,
-      name: seedProduct.name,
-      description: seedProduct.description,
-      imageMediaId,
-      priceMinor: Math.round(seedProduct.price * 100),
-      // A couple of discounted and featured items to exercise those states.
-      discountPriceMinor: productIndex === 1 ? Math.round(seedProduct.price * 0.85) * 100 : null,
-      isFeatured: productIndex === featuredIndex,
-      position: productIndex,
-      allergens: attributes.allergens,
-      tags: attributes.tags,
-    });
-  }
-}
-
-console.info(`Demo restaurant seeded at /m/${DEMO_SLUG} (${seedData.length} categories, ${imageCount} product images).`);
+const productCount = menu.categories.reduce((sum, c) => sum + c.products.length, 0);
+console.info(`Demo restaurant seeded at /m/${DEMO_SLUG} (${menu.categories.length} categories, ${productCount} products).`);
 process.exit(0);

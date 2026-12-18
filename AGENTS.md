@@ -69,7 +69,8 @@ permanent redirects in `next.config.ts`. Do not recreate pages at those paths.
 6. Prefer Server Components; add `"use client"` only to the interactive leaf.
 7. After a mutation call `revalidatePath` for the affected dashboard route(s) and
    `revalidatePath(\`/m/${restaurant.slug}\`)`.
-8. No fake data in the product UI. Demo content lives only in `scripts/seed.ts`.
+8. No fake data in the product UI. Demo content lives only in `scripts/demo/` (template seed) and
+   `src/features/demo/` (copying, sample analytics, expiry).
 9. Accessibility: semantic elements, labels on every input, visible focus, `aria-*` on custom
    controls, color contrast AA, touch targets ≥ 44px on the public menu.
 10. Process-wide singletons (DB client, pools, caches) are stored on `globalThis` in every
@@ -78,6 +79,18 @@ permanent redirects in `next.config.ts`. Do not recreate pages at those paths.
     `package.json`, `src/db/schema.ts` or `drizzle/` unless the task says so.
 12. UI work follows `docs/design/*.md`. Reuse `MenuView` for any menu rendering (page or embedded)
     instead of duplicating guest menu markup.
+
+## Demo accounts
+Visitors of "Demoyu dene" are anonymous users (`user.isAnonymous`) owning a private copy of the template
+restaurant (slug `demo`). Invariants:
+- Every demo restaurant is created by `provisionDemoRestaurant` in the `user.create.after` hook of `src/server/auth.ts`;
+  a failure deletes the user and returns an error, never a half account.
+- Copies share the template's `media` rows. Only `isOwnedMedia` knows this, and only for anonymous owners; never copy
+  media rows and never let release/prune helpers delete outside the caller's `restaurantId`.
+- Only anonymous users are ever pruned (`pruneExpiredDemos`); never the template or a real account.
+- Demo copies are `noindex` (decided by the owner being anonymous, not by the slug). `isAnonymous` must stay
+  `input: false`; auth tests assert a client cannot set it.
+- Demo restaurants have an upload cap (`DEMO_MAX_UPLOADS`).
 
 ## Task tracking
 Beads (`bd`), see the `beads-workflow` skill. Only the main session writes to `bd`;

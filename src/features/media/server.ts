@@ -2,9 +2,20 @@ import "server-only";
 import { and, eq, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { category, media, product, restaurant } from "@/db/schema";
+import { getTemplateRestaurantId, isDemoRestaurant } from "@/features/demo/server";
 
-/** True when the media row exists and belongs to the restaurant. */
+/**
+ * True when the media row exists and belongs to the restaurant. Demo copies (restaurants of anonymous
+ * users) may additionally use the template restaurant's media, which they share instead of copying.
+ */
 export async function isOwnedMedia(restaurantId: string, mediaId: string): Promise<boolean> {
+  if (await mediaBelongsTo(restaurantId, mediaId)) return true;
+  if (!(await isDemoRestaurant(restaurantId))) return false;
+  const templateId = await getTemplateRestaurantId();
+  return templateId !== null && templateId !== restaurantId && (await mediaBelongsTo(templateId, mediaId));
+}
+
+async function mediaBelongsTo(restaurantId: string, mediaId: string): Promise<boolean> {
   const [row] = await db
     .select({ id: media.id })
     .from(media)

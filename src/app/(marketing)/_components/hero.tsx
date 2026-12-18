@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { FloatingCard } from "@/components/ui/card";
 import { Overline } from "@/components/ui/overline";
 import { cn } from "@/lib/cn";
+import { DemoButton } from "@/features/demo/components/demo-button";
 import { HeroPhone } from "./hero-phone";
 import { MiniBars, QrGlyph } from "./sample-ui";
 
@@ -40,9 +41,6 @@ function Float({
 }
 
 export function Hero({ showDemo, signedIn }: { showDemo: boolean; signedIn: boolean }) {
-  const ctaHref = (signedIn ? "/dashboard" : "/register") as Route;
-  const ctaLabel = signedIn ? "Panele git" : "Ücretsiz başla";
-
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-60" style={GRID_STYLE} />
@@ -72,16 +70,30 @@ export function Hero({ showDemo, signedIn }: { showDemo: boolean; signedIn: bool
           style={delay(180)}
           className="animate-reveal mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center"
         >
-          <Link href={ctaHref} className={buttonVariants({ variant: "brand", size: "lg" })}>
-            {ctaLabel}
-            <ArrowRight aria-hidden="true" />
-          </Link>
+          {signedIn ? (
+            <Link href={"/dashboard" as Route} className={buttonVariants({ variant: "brand", size: "lg" })}>
+              Panele git
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          ) : showDemo ? (
+            <DemoButton variant="brand" size="lg" />
+          ) : (
+            <Link href={"/login" as Route} className={buttonVariants({ variant: "brand", size: "lg" })}>
+              Giriş yap
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
           {showDemo && (
             <Link href={"/m/demo" as Route} className={buttonVariants({ variant: "secondary", size: "lg" })}>
               Demo menüyü gör
             </Link>
           )}
         </div>
+        {showDemo && !signedIn && (
+          <p style={delay(220)} className="type-caption animate-reveal mt-4 max-w-[420px] text-pretty text-fg-muted">
+            Kayıt gerekmez. Logosu, menüsü ve fotoğrafları hazır bir restoranla başlarsınız.
+          </p>
+        )}
       </div>
 
       {/* Stage: the real phone on a half-circle glow. Everything decorative is clipped by the stage. */}

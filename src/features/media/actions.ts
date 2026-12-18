@@ -3,6 +3,7 @@
 import { db } from "@/db";
 import { media } from "@/db/schema";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
+import { DEMO_MAX_UPLOADS, isDemoRestaurant } from "@/features/demo/server";
 import { requireRestaurant } from "@/server/session";
 import { InvalidImageError, processImage } from "./process-image";
 import { countMedia, MAX_MEDIA_PER_RESTAURANT, pruneOrphanMedia } from "./server";
@@ -17,6 +18,9 @@ export async function uploadImage(formData: FormData): Promise<ActionResult<{ id
   const { restaurant } = await requireRestaurant();
   const file = formData.get("file");
   if (!(file instanceof File)) return fail("Görsel seçilmedi.");
+  if ((await isDemoRestaurant(restaurant.id)) && (await countMedia(restaurant.id)) >= DEMO_MAX_UPLOADS) {
+    return fail(`Demo hesabında en fazla ${DEMO_MAX_UPLOADS} görsel yükleyebilirsiniz.`);
+  }
   if ((await countMedia(restaurant.id)) >= MAX_MEDIA_PER_RESTAURANT) {
     await pruneOrphanMedia(restaurant.id);
     if ((await countMedia(restaurant.id)) >= MAX_MEDIA_PER_RESTAURANT) {

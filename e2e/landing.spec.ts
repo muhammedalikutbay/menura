@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("landing", () => {
-  test("renders one h1, the phone preview with sample products and CTAs to /register", async ({ page }) => {
+  test("renders one h1, the phone preview with sample products and demo CTAs instead of sign-up links", async ({ page }) => {
     const cspViolations: string[] = [];
     page.on("console", (message) => {
       if (message.text().includes("Content Security Policy")) cspViolations.push(message.text());
@@ -16,11 +16,11 @@ test.describe("landing", () => {
     await expect(preview.getByRole("heading", { name: "Lezzet Durağı" })).toBeVisible();
     await expect(preview.getByRole("button", { name: /Domates Çorbası/ }).first()).toBeVisible();
 
-    const ctas = page.getByRole("link", { name: /Ücretsiz başla/ });
-    expect(await ctas.count()).toBeGreaterThan(0);
-    for (const cta of await ctas.all()) {
-      await expect(cta).toHaveAttribute("href", "/register");
-    }
+    // Sign-up is no longer linked from the site; the one-click demo takes its place.
+    await expect(page.locator('a[href="/register"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Ücretsiz başla|Kayıt ol/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Demoyu dene" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Demo menüyü gör" })).toHaveAttribute("href", "/m/demo");
 
     // Let hydration and deferred scripts run before judging the console.
     await page.waitForLoadState("networkidle");

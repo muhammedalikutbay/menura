@@ -1,9 +1,14 @@
 import "server-only";
+import { eq } from "drizzle-orm";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { APIError } from "better-auth/api";
+import { anonymous } from "better-auth/plugins";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { DEMO_EMAIL_DOMAIN, DEMO_USER_NAME } from "@/features/demo/config";
+import { DemoUnavailableError, provisionDemoRestaurant, pruneExpiredDemos } from "@/features/demo/server";
 import { sendEmail } from "./email";
 import { env } from "./env";
 
@@ -55,6 +60,29 @@ export const auth = betterAuth({
   user: {
     deleteUser: { enabled: true },
   },
+  databaseHooks: {
+    user: {
+      create: {
+        // Awaited by Better Auth before the session is created: a demo visitor only gets a session
+        // once the restaurant exists. On failure the half-made user is removed and an error is
+        // returned to the client (no session, no usable account).
+        after: async (created) => {
+          if (!created.isAnonymous) return;
+          await pruneExpiredDemos();
+          try {
+            await provisionDemoRestaurant(created.id);
+          } catch (error) {
+            await db.delete(schema.user).where(eq(schema.user.id, created.id)).catch(() => {});
+            if (error instanceof DemoUnavailableError) {
+              throw new APIError("SERVICE_UNAVAILABLE", { message: "Demo şu anda kullanılamıyor." });
+            }
+            console.error("provisionDemoRestaurant failed", error);
+            throw new APIError("INTERNAL_SERVER_ERROR", { message: "Demo hesabı oluşturulamadı." });
+          }
+        },
+      },
+    },
+  },
   session: {
     expiresIn: 60 * 60 * 24 * 30,
     updateAge: 60 * 60 * 24,
@@ -74,6 +102,7 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 3 },
       "/request-password-reset": { window: 300, max: 3 },
+      "/sign-in/anonymous": { window: 60 * 60, max: 10 },
     },
   },
   advanced: {
@@ -81,7 +110,13 @@ export const auth = betterAuth({
     // Netlify sets x-nf-client-connection-ip to the real client; fall back to common proxies.
     ipAddress: { ipAddressHeaders: ["x-nf-client-connection-ip", "x-real-ip", "x-forwarded-for"] },
   },
-  plugins: [nextCookies()],
+  plugins: [
+    anonymous({
+      generateName: () => DEMO_USER_NAME,
+      generateRandomEmail: () => `demo-${crypto.randomUUID()}@${DEMO_EMAIL_DOMAIN}`,
+    }),
+    nextCookies(),
+  ],
 });
 
 export type Session = typeof auth.$Infer.Session;

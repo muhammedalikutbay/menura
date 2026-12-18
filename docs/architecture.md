@@ -35,6 +35,23 @@ Conclusion: v1 is a UI prototype. v2 keeps the Apple-like visual language and re
 | UI language | Turkish UI; all code identifiers and comments in English | Target market; project rule |
 | Hosting | Netlify (current) or any Node host; Postgres from Neon | Existing deployment |
 
+### Demo accounts
+
+"Demoyu dene" signs a visitor in anonymously (Better Auth `anonymous` plugin, `user.isAnonymous`) and gives
+them a private, published copy of the seeded template restaurant (slug `demo`, `src/features/demo/server.ts`).
+
+- **Why private copies, not one shared login:** visitors would overwrite each other's edits, see each other's
+  changes and could vandalise the public `/m/demo` menu. A copy is made inside the `user.create.after` hook, so a
+  session exists only once the restaurant does; on failure the half-made user is deleted and the client gets an error.
+- **Shared media:** copies point at the template's `media` rows instead of duplicating image bytes (about 35 products
+  would otherwise mean tens of MB per visitor). `isOwnedMedia` accepts template media only for restaurants owned by
+  an anonymous user; `releaseMedia`/`pruneOrphanMedia` filter by the caller's restaurant, so a copy can never delete
+  template images. Demo restaurants may upload at most 20 images of their own.
+- **Expiry:** a demo user is removed after `DEMO_TTL_HOURS` (24); at most `MAX_ACTIVE_DEMOS` (300) exist, the oldest are
+  dropped first. Pruning runs on each anonymous sign-in (no cron) and deleting the user cascades to the restaurant, products,
+  uploaded media and sessions. A visitor who signs in to or registers a real account has the demo user deleted by the plugin.
+- Copies are `noindex`; the template `/m/demo` stays indexable.
+
 ## 3. Out of scope for this release (roadmap)
 
 - Multiple users per restaurant (staff roles), multiple branches per account

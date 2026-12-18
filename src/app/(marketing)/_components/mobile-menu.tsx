@@ -5,15 +5,18 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 import { IconButton, buttonVariants } from "@/components/ui/button";
+import { DemoButton } from "@/features/demo/components/demo-button";
 import { Sheet } from "@/components/ui/sheet";
 
 /** Below 768px the header collapses to logo + CTA + this menu button, which opens a bottom sheet. */
 export function MobileMenu({
   links,
   signedIn,
+  showDemo,
 }: {
   links: ReadonlyArray<{ href: string; label: string }>;
   signedIn: boolean;
+  showDemo: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -45,13 +48,11 @@ export function MobileMenu({
               </Link>
             ) : (
               <>
-                <Link href={"/register" as Route} onClick={close} className={buttonVariants({ size: "lg" })}>
-                  Ücretsiz başla
-                </Link>
+                {showDemo && <DemoButton size="lg" />}
                 <Link
                   href={"/login" as Route}
                   onClick={close}
-                  className={buttonVariants({ variant: "secondary", size: "lg" })}
+                  className={buttonVariants({ variant: showDemo ? "secondary" : "primary", size: "lg" })}
                 >
                   Giriş yap
                 </Link>

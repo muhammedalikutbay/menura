@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LogOut, Settings } from "lucide-react";
 import { toast } from "sonner";
+import { useEndDemo } from "@/features/demo/components/end-demo";
 import { authClient } from "@/lib/auth-client";
 import {
   DropdownMenu,
@@ -46,8 +47,10 @@ export function useSignOut() {
   return { pending, signOut };
 }
 
-export function UserMenu({ user }: { user: User }) {
-  const { pending, signOut } = useSignOut();
+export function UserMenu({ user, isDemo = false }: { user: User; isDemo?: boolean }) {
+  const { pending: signOutPending, signOut } = useSignOut();
+  const { pending: endPending, endDemo } = useEndDemo();
+  const pending = isDemo ? endPending : signOutPending;
 
   return (
     <DropdownMenu>
@@ -63,7 +66,7 @@ export function UserMenu({ user }: { user: User }) {
       <DropdownMenuContent align="end" sideOffset={10} className="min-w-60">
         <DropdownMenuLabel>
           <span className="block truncate font-medium">{user.name}</span>
-          <span className="block truncate text-xs font-normal text-fg-muted">{user.email}</span>
+          <span className="block truncate text-xs font-normal text-fg-muted">{isDemo ? "Demo hesabı" : user.email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
@@ -77,11 +80,11 @@ export function UserMenu({ user }: { user: User }) {
           onSelect={(event) => {
             // Keep the menu open while the request runs.
             event.preventDefault();
-            void signOut();
+            void (isDemo ? endDemo() : signOut());
           }}
         >
           <LogOut aria-hidden="true" />
-          Çıkış yap
+          {isDemo ? "Demoyu bitir" : "Çıkış yap"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

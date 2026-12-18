@@ -7,6 +7,8 @@ import { ExternalLink, LogOut, Menu, Settings } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { DemoStrip } from "@/features/demo/components/demo-strip";
+import { useEndDemo } from "@/features/demo/components/end-demo";
 import { DashboardNav } from "./dashboard-nav";
 import { Logo, LogoMark } from "./logo";
 import { UserMenu, useSignOut } from "./user-menu";
@@ -14,6 +16,8 @@ import { UserMenu, useSignOut } from "./user-menu";
 type DashboardShellProps = {
   restaurant: { name: string; slug: string; isPublished: boolean };
   user: { name: string; email: string };
+  /** Demo visitor (anonymous session): friendly user label, "Demoyu bitir" instead of sign-out. */
+  isDemo: boolean;
   children: React.ReactNode;
 };
 
@@ -44,9 +48,11 @@ function ViewMenuLink({ slug, iconOnly = false }: { slug: string; iconOnly?: boo
   );
 }
 
-function MobileSheet({ restaurant, user }: Omit<DashboardShellProps, "children">) {
+function MobileSheet({ restaurant, user, isDemo }: Omit<DashboardShellProps, "children">) {
   const [open, setOpen] = useState(false);
-  const { pending, signOut } = useSignOut();
+  const { pending: signOutPending, signOut } = useSignOut();
+  const { pending: endPending, endDemo } = useEndDemo();
+  const pending = isDemo ? endPending : signOutPending;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -61,7 +67,7 @@ function MobileSheet({ restaurant, user }: Omit<DashboardShellProps, "children">
         <div className="flex flex-col gap-1 border-t border-border pt-3">
           <div className="px-3 pb-2">
             <p className="truncate text-sm font-medium">{user.name}</p>
-            <p className="truncate text-xs text-fg-muted">{user.email}</p>
+            <p className="truncate text-xs text-fg-muted">{isDemo ? "Demo hesabı" : user.email}</p>
           </div>
           <Link
             href={"/dashboard/account" as Route}
@@ -74,11 +80,11 @@ function MobileSheet({ restaurant, user }: Omit<DashboardShellProps, "children">
           <button
             type="button"
             disabled={pending}
-            onClick={() => void signOut()}
+            onClick={() => void (isDemo ? endDemo() : signOut())}
             className="flex min-h-11 items-center gap-3 rounded-md px-3 text-left text-[15px] font-medium text-fg-muted hover:bg-surface-muted hover:text-fg disabled:opacity-60"
           >
             <LogOut aria-hidden="true" className="size-5" />
-            Çıkış yap
+            {isDemo ? "Demoyu bitir" : "Çıkış yap"}
           </button>
         </div>
       </DialogContent>
@@ -86,7 +92,7 @@ function MobileSheet({ restaurant, user }: Omit<DashboardShellProps, "children">
   );
 }
 
-export function DashboardShell({ restaurant, user, children }: DashboardShellProps) {
+export function DashboardShell({ restaurant, user, isDemo, children }: DashboardShellProps) {
   return (
     <div className="min-h-dvh bg-canvas">
       <a
@@ -123,14 +129,16 @@ export function DashboardShell({ restaurant, user, children }: DashboardShellPro
               <ViewMenuLink slug={restaurant.slug} iconOnly />
             </div>
             <div className="max-lg:hidden">
-              <UserMenu user={user} />
+              <UserMenu user={user} isDemo={isDemo} />
             </div>
             <div className="lg:hidden">
-              <MobileSheet restaurant={restaurant} user={user} />
+              <MobileSheet restaurant={restaurant} user={user} isDemo={isDemo} />
             </div>
           </div>
         </div>
       </header>
+
+      {isDemo && <DemoStrip />}
 
       <main id="main-content" tabIndex={-1} className="outline-none print:p-0">
         <div className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">{children}</div>

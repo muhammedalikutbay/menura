@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { authCardClassName } from "@/features/auth/components/auth-card";
 import { OnboardingForm } from "@/features/restaurant/components/onboarding-form";
+import { provisionDemoRestaurant } from "@/features/demo/server";
 import { env } from "@/server/env";
 import { getRestaurantForUser, requireUser } from "@/server/session";
 
@@ -11,6 +12,15 @@ export const metadata: Metadata = { title: "Restoranınızı oluşturun" };
 export default async function OnboardingPage() {
   const user = await requireUser();
   if (await getRestaurantForUser(user.id)) redirect("/dashboard");
+
+  // A demo visitor never fills in this form: give them their demo restaurant (or send them home).
+  if (user.isAnonymous) {
+    const created = await provisionDemoRestaurant(user.id).then(
+      () => true,
+      () => false,
+    );
+    redirect(created ? "/dashboard" : "/");
+  }
 
   const firstName = user.name.trim().split(/\s+/)[0] ?? "";
 

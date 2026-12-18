@@ -30,7 +30,7 @@ export function ViewsChart({ days }: { days: DayCount[] }) {
             </div>
           </div>
 
-          <div className="relative ml-8 flex flex-1 items-stretch gap-1 sm:gap-1.5">
+          <div className="relative ml-8 flex min-w-0 flex-1 items-stretch gap-1 sm:gap-1.5">
             {bars.map((bar, index) => (
               <div
                 key={bar.day}

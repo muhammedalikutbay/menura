@@ -4,8 +4,7 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { db } from "@/db";
 import { restaurant } from "@/db/schema";
-
-export const DEMO_SLUG = "demo";
+import { DEMO_SLUG } from "@/features/demo/config";
 
 /** True when the seeded demo menu exists and is published (it is optional in production). */
 export const hasDemoMenu = cache(async (): Promise<boolean> => {

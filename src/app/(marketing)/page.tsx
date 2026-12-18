@@ -6,6 +6,8 @@ import { Card } from "@/components/ui/card";
 import { StatsBand } from "@/components/ui/stats-band";
 import { StepList } from "@/components/ui/step-list";
 import { cn } from "@/lib/cn";
+import { DemoButton } from "@/features/demo/components/demo-button";
+import { DEMO_TTL_HOURS } from "@/features/demo/config";
 import { hasDemoMenu } from "@/features/menu/demo";
 import { serializeJsonLd } from "@/features/menu/json-ld";
 import { getSession } from "@/server/session";
@@ -59,12 +61,12 @@ const GRID_FEATURES: Array<{ icon: LucideIcon; title: string; text: string }> = 
 
 const STEPS = [
   {
-    title: "Hesabınızı açın",
-    description: "E-posta adresi yeterli. Restoranın adı ve menü adresi birkaç dakikada hazır.",
+    title: "Demoyu açın",
+    description: "Kayıt gerekmez. Logosu, menüsü ve fotoğrafları hazır bir restoranın panelinde başlarsınız.",
   },
   {
-    title: "Menünüzü kurun",
-    description: "Kategoriler ve ürünler fotoğraf, fiyat ve açıklamalarıyla eklenir. Hazır olunca yayınlanır.",
+    title: "Menüyü düzenleyin",
+    description: "Kategoriler ve ürünler fotoğraf, fiyat ve açıklamalarıyla eklenir ya da değiştirilir.",
   },
   {
     title: "QR kodu masalara koyun",
@@ -79,7 +81,11 @@ const STEPS = [
 const FAQ: Array<{ question: string; answer: React.ReactNode }> = [
   {
     question: "Menura ücretli mi?",
-    answer: "Hesap oluşturup menünüzü hazırlamaya ücretsiz başlayabilirsiniz.",
+    answer: "Demoyu kayıt olmadan, ücretsiz deneyebilirsiniz.",
+  },
+  {
+    question: "Demoda yaptığım değişiklikler ne olur?",
+    answer: `Demoda yalnızca size ait bir kopya üzerinde çalışırsınız; paneline sizden başkası giremez. Kopyanın menü bağlantısını paylaşırsanız açan herkes menüyü görür. Tüm demo verileri ${DEMO_TTL_HOURS} saat sonra silinir. Lütfen demoya gerçek veya kişisel bilgi girmeyin.`,
   },
   {
     question: "Misafirlerin uygulama indirmesi gerekir mi?",
@@ -152,8 +158,6 @@ export default async function LandingPage() {
   const showDemo = await hasDemoMenu();
   const session = await getSession().catch(() => null);
   const signedIn = Boolean(session);
-  const ctaHref = (signedIn ? "/dashboard" : "/register") as Route;
-  const ctaLabel = signedIn ? "Panele git" : "Ücretsiz başla";
 
   return (
     <>
@@ -286,15 +290,26 @@ export default async function LandingPage() {
                 className="gradient-brand absolute bottom-0 left-1/2 -z-10 h-[360px] w-[640px] max-w-[160%] -translate-x-1/2 translate-y-1/2 rounded-full opacity-45 blur-3xl"
               />
               <h2 id="cta-title" className="type-display max-w-[640px] text-balance">
-                İlk menünüzü bugün yayınlayın.
+                {showDemo && !signedIn ? "Menura'yı hazır bir restoranla deneyin." : "İlk menünüzü bugün yayınlayın."}
               </h2>
               <p className="type-body-lg max-w-[480px] text-pretty text-fg-muted">
-                Dakikalar içinde hazırlayın, QR kodunuzu masalara koyun.
+                {showDemo && !signedIn
+                  ? "Kayıt gerekmez. Tek tıkla panele geçin, menüyü düzenleyin, QR kodu görün."
+                  : "Dakikalar içinde hazırlayın, QR kodunuzu masalara koyun."}
               </p>
-              <Link href={ctaHref} className={buttonVariants({ size: "lg", className: "mt-2" })}>
-                {ctaLabel}
-                <ArrowRight aria-hidden="true" />
-              </Link>
+              {signedIn ? (
+                <Link href={"/dashboard" as Route} className={buttonVariants({ size: "lg", className: "mt-2" })}>
+                  Panele git
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              ) : showDemo ? (
+                <DemoButton size="lg" className="mt-2" />
+              ) : (
+                <Link href={"/login" as Route} className={buttonVariants({ size: "lg", className: "mt-2" })}>
+                  Giriş yap
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              )}
             </Card>
           </Reveal>
         </div>

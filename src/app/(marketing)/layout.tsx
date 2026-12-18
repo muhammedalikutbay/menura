@@ -12,7 +12,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
       >
         İçeriğe geç
       </a>
-      <SiteHeader />
+      <SiteHeader showDemo={showDemo} />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>

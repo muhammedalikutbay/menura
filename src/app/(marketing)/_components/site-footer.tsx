@@ -12,7 +12,6 @@ const LEGAL_LINKS: FooterLink[] = [
 
 const ACCOUNT_LINKS: FooterLink[] = [
   { href: "/login", label: "Giriş yap" },
-  { href: "/register", label: "Kayıt ol" },
 ];
 
 const WORDMARK_GRADIENT =

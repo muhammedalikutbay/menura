@@ -42,6 +42,8 @@ export const user = pgTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
+  /** True for demo visitors (Better Auth anonymous plugin); their data is temporary. */
+  isAnonymous: boolean("is_anonymous").notNull().default(false),
   ...timestamps,
 });
 

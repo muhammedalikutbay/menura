@@ -22,7 +22,7 @@ const product = (overrides: Partial<PublicProduct> & Pick<PublicProduct, "id" | 
 const corba = product({
   id: "sample-corba",
   name: "Domates Çorbası",
-  description: "Közlenmiş domates, taze fesleğen ve bir kaşık krema ile.",
+  description: "Üzerine kabak çekirdeği ve taze otlar serpilmiş kremalı domates çorbası.",
   imageUrl: "/preview/corba.webp",
   priceMinor: 11000,
   prepTime: "10 dk",
@@ -33,7 +33,7 @@ const corba = product({
 const tavuk = product({
   id: "sample-tavuk",
   name: "Çıtır Tavuk",
-  description: "Tarator sos eşliğinde çıtır tavuk parmakları.",
+  description: "Marul yatağında, yanında sarımsaklı mayonez sosuyla servis edilen çıtır tavuk parçaları.",
   imageUrl: "/preview/tavuk.webp",
   priceMinor: 29000,
   discountPriceMinor: 24650,
@@ -41,18 +41,21 @@ const tavuk = product({
   allergens: ["gluten", "eggs", "milk"],
 });
 
-const humus = product({
-  id: "sample-humus",
-  name: "Humus",
-  description: "Pastırma ve sıcak tereyağı ile servis edilen klasik humus.",
-  priceMinor: 9500,
-  allergens: ["sesame", "milk"],
+const patates = product({
+  id: "sample-patates",
+  name: "Parmesanlı Patates",
+  description: "Üzerine parmesan ve taze otlar serpilmiş, sepette gelen sıcak patates kızartması.",
+  imageUrl: "/preview/patates.webp",
+  priceMinor: 12000,
+  prepTime: "12 dk",
+  allergens: ["milk"],
+  tags: ["vegetarian"],
 });
 
 const antrikot = product({
   id: "sample-antrikot",
   name: "Antrikot Izgara",
-  description: "Patates püresi ve ızgara sebzeler eşliğinde.",
+  description: "Çıtır patates kızartması ve taze otlarla servis edilen dilimlenmiş ızgara antrikot.",
   imageUrl: "/preview/antrikot.webp",
   priceMinor: 58000,
   isFeatured: true,
@@ -65,12 +68,12 @@ const antrikot = product({
 const somon = product({
   id: "sample-somon",
   name: "Somon Izgara",
-  description: "Kuşkonmaz ve limonlu tereyağı sosu ile.",
+  description: "Yeşilliklerin üzerinde, küp doğranmış sebze salsası ve balzamik sosla ızgara somon.",
   imageUrl: "/preview/somon.webp",
   priceMinor: 46000,
   prepTime: "20 dk",
   calories: 540,
-  allergens: ["fish", "milk"],
+  allergens: ["fish", "sulphites"],
   tags: ["gluten_free"],
 });
 
@@ -95,7 +98,7 @@ const brownie = product({
 });
 
 const categories = [
-  { id: "sample-baslangiclar", name: "Başlangıçlar", description: null, products: [corba, tavuk, humus] },
+  { id: "sample-baslangiclar", name: "Başlangıçlar", description: null, products: [corba, tavuk, patates] },
   { id: "sample-ana-yemekler", name: "Ana yemekler", description: null, products: [antrikot, somon] },
   { id: "sample-tatlilar", name: "Tatlılar", description: null, products: [tiramisu, brownie] },
 ];
@@ -106,11 +109,11 @@ export const SAMPLE_MENU: PublicMenu = {
     slug: "ornek",
     name: "Lezzet Durağı",
     description: "Mahallenin sıcak mutfağı: güne kahvaltıyla başlar, akşamı ızgarayla kapatır.",
-    logoUrl: null,
+    logoUrl: "/preview/logo.webp",
     coverUrl: "/preview/cover.webp",
-    phone: "+90 362 555 01 23",
+    phone: "+90 555 000 00 00",
     address: "Atakum, Samsun",
-    instagram: "lezzetduragi",
+    instagram: null,
     website: null,
     wifiName: "Lezzet-Misafir",
     wifiPassword: null,

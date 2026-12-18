@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { isDemoRestaurant } from "@/features/demo/server";
 import { MenuView } from "@/features/menu/components/menu-view";
 import { PreviewBanner } from "@/features/menu/components/preview-banner";
 import { ViewBeacon } from "@/features/menu/components/view-beacon";
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The share image (cover photo or accent card) comes from opengraph-image.tsx next to this page.
     openGraph: { type: "website", url: path, title: restaurant.name, description, siteName: restaurant.name, locale: "tr_TR" },
     twitter: { card: "summary_large_image", title: restaurant.name, description },
-    robots: restaurant.isPublished ? { index: true, follow: true } : { index: false, follow: false },
+    // Private demo copies (owned by anonymous users) must never be indexed; the template stays indexable.
+    robots: restaurant.isPublished && !(await isDemoRestaurant(restaurant.id)) ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

@@ -42,16 +42,19 @@ describe("SAMPLE_MENU", () => {
     expect(normalizeAccent(SAMPLE_MENU.restaurant.themeColor)).toBe(SAMPLE_MENU.restaurant.themeColor);
   });
 
-  it("uses small local webp images: 6 product photos <= 60 KB and a cover <= 90 KB", () => {
+  it("uses the logo and small local webp images: 7 product photos <= 60 KB and a cover <= 90 KB", () => {
     const productImages = products.map((p) => p.imageUrl).filter((url): url is string => url !== null);
-    expect(productImages).toHaveLength(6);
-    expect(new Set(productImages).size).toBe(6);
+    expect(productImages).toHaveLength(7);
+    expect(new Set(productImages).size).toBe(7);
     for (const url of productImages) {
       expect(url).toMatch(/^\/preview\/[a-z-]+\.webp$/);
       const file = join(publicDir, url);
       expect(existsSync(file), url).toBe(true);
       expect(statSync(file).size, url).toBeLessThanOrEqual(60 * 1024);
     }
+    const logo = SAMPLE_MENU.restaurant.logoUrl!;
+    expect(logo).toBe("/preview/logo.webp");
+    expect(statSync(join(publicDir, logo)).size).toBeLessThanOrEqual(20 * 1024);
     const cover = SAMPLE_MENU.restaurant.coverUrl!;
     expect(cover).toBe("/preview/cover.webp");
     expect(statSync(join(publicDir, cover)).size).toBeLessThanOrEqual(90 * 1024);

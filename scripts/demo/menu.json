@@ -1,0 +1,715 @@
+{
+  "restaurant": {
+    "name": "Lezzet Durağı",
+    "description": "Mahallenin sıcak mutfağı: güne kahvaltıyla başlar, akşamı ızgarayla kapatır.",
+    "address": "Atakum, Samsun",
+    "phone": "+90 555 000 00 00",
+    "instagram": null,
+    "wifiName": "Lezzet-Misafir",
+    "wifiPassword": "afiyetolsun",
+    "themeColor": "#c2410c",
+    "logo": "logo.webp",
+    "cover": {
+      "image": "cover.webp",
+      "source": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1600"
+    }
+  },
+  "categories": [
+    {
+      "name": "Başlangıçlar",
+      "description": "Sofraya iştah açan, paylaşmalık küçük tabaklar.",
+      "image": "charcuterie-board.webp",
+      "source": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Domates Çorbası",
+          "description": "Üzerine kabak çekirdeği ve taze otlar serpilmiş kremalı domates çorbası.",
+          "price": 95,
+          "discountPrice": null,
+          "image": "tomato-soup.webp",
+          "source": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "10 dk",
+          "calories": 180,
+          "allergens": [
+            "milk"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Çıtır Tavuk",
+          "description": "Marul yatağında, yanında sarımsaklı mayonez sosuyla servis edilen çıtır tavuk parçaları.",
+          "price": 190,
+          "discountPrice": null,
+          "image": "crispy-chicken-tenders.webp",
+          "source": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "15 dk",
+          "calories": 420,
+          "allergens": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Parmesanlı Patates",
+          "description": "Üzerine parmesan ve taze otlar serpilmiş, sepette gelen sıcak patates kızartması.",
+          "price": 120,
+          "discountPrice": 99,
+          "image": "parmesan-fries.webp",
+          "source": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "12 dk",
+          "calories": 380,
+          "allergens": [
+            "milk"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Şarküteri ve Peynir Tabağı",
+          "description": "Peynir çeşitleri, şarküteri dilimleri, zeytin, üzüm ve ekmekle gelen paylaşımlık tabak.",
+          "price": 380,
+          "discountPrice": null,
+          "image": "charcuterie-board.webp",
+          "source": "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "10 dk",
+          "calories": 650,
+          "allergens": [
+            "milk",
+            "gluten"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Güveçte Kaşarlı Menemen",
+          "description": "Tavada kaşar peyniriyle gratine edilen domatesli yumurta, yanında kızarmış ekmek.",
+          "price": 150,
+          "discountPrice": null,
+          "image": "shakshuka-skillet.webp",
+          "source": "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "15 dk",
+          "calories": 360,
+          "allergens": [
+            "eggs",
+            "milk",
+            "gluten"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "name": "Ana yemekler",
+      "description": "Izgaradan ve fırından, günlük hazırlanan ana tabaklar.",
+      "image": "beef-ribs.webp",
+      "source": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Antrikot Izgara",
+          "description": "Çıtır patates kızartması ve taze otlarla servis edilen dilimlenmiş ızgara antrikot.",
+          "price": 580,
+          "discountPrice": null,
+          "image": "ribeye-steak-fries.webp",
+          "source": "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "25 dk",
+          "calories": 820,
+          "allergens": [],
+          "tags": [
+            "chef_choice"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Somon Izgara",
+          "description": "Yeşilliklerin üzerinde, küp doğranmış sebze salsası ve balzamik sosla ızgara somon.",
+          "price": 460,
+          "discountPrice": null,
+          "image": "grilled-salmon.webp",
+          "source": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 540,
+          "allergens": [
+            "fish",
+            "sulphites"
+          ],
+          "tags": [],
+          "isFeatured": true,
+          "isAvailable": true
+        },
+        {
+          "name": "Dana Kaburga",
+          "description": "Barbekü sosla fırınlanmış dana kaburga, yanında domates, turşu ve patates kızartması.",
+          "price": 620,
+          "discountPrice": null,
+          "image": "beef-ribs.webp",
+          "source": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "30 dk",
+          "calories": 910,
+          "allergens": [
+            "mustard",
+            "sulphites"
+          ],
+          "tags": [],
+          "isFeatured": true,
+          "isAvailable": true
+        },
+        {
+          "name": "Izgara Tavuk Göğsü",
+          "description": "Izgara sebzeler, biberiye ve limon dilimleriyle servis edilen tavuk göğsü.",
+          "price": 340,
+          "discountPrice": null,
+          "image": "grilled-chicken-breast.webp",
+          "source": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 480,
+          "allergens": [],
+          "tags": [
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Tavuk Şiş",
+          "description": "Közde pişirilmiş, baharatlarla marine edilmiş tavuk parçaları şişte.",
+          "price": 300,
+          "discountPrice": null,
+          "image": "chicken-skewers.webp",
+          "source": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 420,
+          "allergens": [],
+          "tags": [
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Köri Soslu Tavuk",
+          "description": "Baharatlı köri sosuyla pişen tavuk, yanında sıcak pide ekmeği.",
+          "price": 330,
+          "discountPrice": null,
+          "image": "chicken-curry.webp",
+          "source": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 560,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "tags": [
+            "spicy"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Mantarlı Risotto",
+          "description": "Mantar, parmesan dilimleri ve taze otlarla hazırlanan kremsi risotto.",
+          "price": 340,
+          "discountPrice": null,
+          "image": "mushroom-risotto.webp",
+          "source": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "25 dk",
+          "calories": 520,
+          "allergens": [
+            "milk",
+            "celery"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "name": "Makarnalar ve pizzalar",
+      "description": "Taş fırın pizzaları ve el yapımı soslu makarnalar.",
+      "image": "tomato-fusilli.webp",
+      "source": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Domatesli Burgu Makarna",
+          "description": "Domates sosu, cherry domates ve taze fesleğenle hazırlanan burgu makarna.",
+          "price": 220,
+          "discountPrice": null,
+          "image": "tomato-fusilli.webp",
+          "source": "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "15 dk",
+          "calories": 480,
+          "allergens": [
+            "gluten"
+          ],
+          "tags": [
+            "vegan"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Etli Fettuccine",
+          "description": "Dilimlenmiş dana eti, ıspanak ve domatesle tavada sotelenen fettuccine.",
+          "price": 360,
+          "discountPrice": null,
+          "image": "beef-fettuccine.webp",
+          "source": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 690,
+          "allergens": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Pepperoni Pizza",
+          "description": "Bol pepperoni dilimleri ve eriyen mozzarella ile taş fırın pizza.",
+          "price": 320,
+          "discountPrice": 279,
+          "image": "pepperoni-pizza.webp",
+          "source": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 820,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "tags": [],
+          "isFeatured": true,
+          "isAvailable": true
+        },
+        {
+          "name": "Bol Peynirli Pizza",
+          "description": "Üzerinde kızarmış peynir ve biberiye kokusuyla dilimlenmiş taş fırın pizza.",
+          "price": 300,
+          "discountPrice": null,
+          "image": "cheese-pizza.webp",
+          "source": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 780,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Barbekü Tavuklu Pizza",
+          "description": "Barbekü soslu tavuk parçaları, kırmızı soğan ve taze kişnişle pizza.",
+          "price": 330,
+          "discountPrice": null,
+          "image": "bbq-chicken-pizza.webp",
+          "source": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 840,
+          "allergens": [
+            "gluten",
+            "milk",
+            "mustard"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Ispanaklı Mantarlı Pizza",
+          "description": "Ispanak, mantar ve mini mozzarella toplarıyla hazırlanan ince hamurlu pizza.",
+          "price": 310,
+          "discountPrice": null,
+          "image": "spinach-mushroom-pizza.webp",
+          "source": "https://images.unsplash.com/photo-1555072956-7758afb20e8f?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 760,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "name": "Burgerler",
+      "description": "Günlük çekilen dana köfteyle hazırlanan burgerler.",
+      "image": "classic-burger.webp",
+      "source": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Klasik Burger",
+          "description": "Dana köfte, marul, domates, soğan, turşu ve özel sosla yumuşak ekmekte.",
+          "price": 280,
+          "discountPrice": 249,
+          "image": "classic-burger.webp",
+          "source": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "15 dk",
+          "calories": 740,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs",
+            "mustard"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Duble Cheeseburger",
+          "description": "İki kat dana köfte, bol cheddar ve turşu, susamlı ekmekte.",
+          "price": 420,
+          "discountPrice": null,
+          "image": "double-cheeseburger.webp",
+          "source": "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "18 dk",
+          "calories": 1020,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs",
+            "sesame",
+            "mustard"
+          ],
+          "tags": [],
+          "isFeatured": true,
+          "isAvailable": true
+        },
+        {
+          "name": "Rustik Burger",
+          "description": "Kırmızı rustik ekmekte eritilmiş peynir sosu ve taze yeşilliklerle burger.",
+          "price": 350,
+          "discountPrice": null,
+          "image": "red-bun-burger.webp",
+          "source": "https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "18 dk",
+          "calories": 880,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs"
+          ],
+          "tags": [
+            "chef_choice"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Ev Burger ve Patates",
+          "description": "Domates ve kırmızı soğanlı dana burger, yanında metal kapta patates kızartması.",
+          "price": 300,
+          "discountPrice": null,
+          "image": "burger-and-fries.webp",
+          "source": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "15 dk",
+          "calories": 950,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs",
+            "sesame"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Çıtır Tavuk But",
+          "description": "Altın sarısı çıtır kaplamalı, tel ızgarada servis edilen kızarmış tavuk but.",
+          "price": 260,
+          "discountPrice": null,
+          "image": "fried-chicken-legs.webp",
+          "source": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "20 dk",
+          "calories": 610,
+          "allergens": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "tags": [],
+          "isFeatured": false,
+          "isAvailable": false
+        }
+      ]
+    },
+    {
+      "name": "Tatlılar",
+      "description": "Gününüzü tatlandıracak ev yapımı tatlılar.",
+      "image": "caramel-ice-cream.webp",
+      "source": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Tiramisu",
+          "description": "Mascarpone kreması, kahve ıslatmalı kek katları ve bol kakao ile klasik tiramisu.",
+          "price": 160,
+          "discountPrice": null,
+          "image": "tiramisu.webp",
+          "source": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "5 dk",
+          "calories": 450,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Sıcak Brownie",
+          "description": "Üzerinde iki top dondurma ve çikolata sosuyla servis edilen sıcak brownie.",
+          "price": 175,
+          "discountPrice": null,
+          "image": "brownie-ice-cream.webp",
+          "source": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "8 dk",
+          "calories": 520,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs",
+            "nuts"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": true,
+          "isAvailable": true
+        },
+        {
+          "name": "Portakallı Krep",
+          "description": "Portakal dilimi, krema ve bal ile katlanmış ince krepler.",
+          "price": 150,
+          "discountPrice": null,
+          "image": "orange-crepes.webp",
+          "source": "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "10 dk",
+          "calories": 390,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Kakaolu Cupcake",
+          "description": "Kremalı beyaz süslemeli, bisküvi parçalı çikolatalı cupcake.",
+          "price": 120,
+          "discountPrice": null,
+          "image": "chocolate-cupcakes.webp",
+          "source": "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "5 dk",
+          "calories": 360,
+          "allergens": [
+            "gluten",
+            "milk",
+            "eggs",
+            "soy"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Karamelli Dondurma",
+          "description": "Üzerinden karamel sosu akan dondurma topu, yanında çıtır bisküvi çubuklar.",
+          "price": 140,
+          "discountPrice": null,
+          "image": "caramel-ice-cream.webp",
+          "source": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "5 dk",
+          "calories": 340,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "name": "Soğuk içecekler",
+      "description": "Taze sıkılmış, buz gibi ferahlatıcılar.",
+      "image": "mint-lemonade.webp",
+      "source": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Naneli Limonata",
+          "description": "Taze nane yaprakları ve limon dilimiyle buzlu ev yapımı limonata.",
+          "price": 85,
+          "discountPrice": null,
+          "image": "mint-lemonade.webp",
+          "source": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "3 dk",
+          "calories": 110,
+          "allergens": [],
+          "tags": [
+            "vegan",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Taze Portakal Suyu",
+          "description": "Günlük sıkılan portakaldan, soğuk servis edilen taze portakal suyu.",
+          "price": 95,
+          "discountPrice": null,
+          "image": "orange-juice.webp",
+          "source": "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "3 dk",
+          "calories": 140,
+          "allergens": [],
+          "tags": [
+            "vegan",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Meyve Kokteylleri",
+          "description": "Üç renkli, alkolsüz meyve kokteylleri; limon, nane ve böğürtlen aromalı.",
+          "price": 140,
+          "discountPrice": null,
+          "image": "fruit-cocktails.webp",
+          "source": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "5 dk",
+          "calories": 160,
+          "allergens": [],
+          "tags": [
+            "vegan",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Buzlu Latte",
+          "description": "Buz üzerinde süt ve çikolata soslu soğuk latte.",
+          "price": 110,
+          "discountPrice": null,
+          "image": "iced-latte.webp",
+          "source": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "4 dk",
+          "calories": 190,
+          "allergens": [
+            "milk"
+          ],
+          "tags": [
+            "vegetarian",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Orman Meyveli Smoothie",
+          "description": "Yaban mersini ve çilek püresiyle hazırlanan, çilekle süslenmiş smoothie.",
+          "price": 135,
+          "discountPrice": null,
+          "image": "berry-smoothie.webp",
+          "source": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "5 dk",
+          "calories": 210,
+          "allergens": [],
+          "tags": [
+            "vegan",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    },
+    {
+      "name": "Sıcak içecekler",
+      "description": "Özenle çekilen kahveler.",
+      "image": "latte-art.webp",
+      "source": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1200",
+      "products": [
+        {
+          "name": "Espresso",
+          "description": "Beyaz fincanda yoğun aromalı, kremalı tek shot espresso.",
+          "price": 70,
+          "discountPrice": null,
+          "image": "espresso.webp",
+          "source": "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "3 dk",
+          "calories": 5,
+          "allergens": [],
+          "tags": [
+            "vegan",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        },
+        {
+          "name": "Cappuccino",
+          "description": "Espresso, sıcak süt ve latte art süslemeli ince süt köpüğü.",
+          "price": 105,
+          "discountPrice": null,
+          "image": "cappuccino.webp",
+          "source": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=1200",
+          "prepTime": "4 dk",
+          "calories": 120,
+          "allergens": [
+            "milk"
+          ],
+          "tags": [
+            "vegetarian",
+            "gluten_free"
+          ],
+          "isFeatured": false,
+          "isAvailable": true
+        }
+      ]
+    }
+  ]
+}

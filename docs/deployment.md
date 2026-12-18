@@ -19,12 +19,14 @@ Postgres 15+ work the same way.
 | `DATABASE_POOL_MAX` | no | Connections per server instance (default 5) |
 
 ## 3. Netlify
-`netlify.toml` is included: the build runs `npm run db:migrate && npm run build`, so schema
-migrations are applied on every deploy before the new code goes live.
+`netlify.toml` is included: the build runs `npm run db:migrate && npm run db:seed && npm run build`: schema
+migrations are applied on every deploy before the new code goes live, and the seed creates the demo
+restaurant ("Lezzet Durağı", slug `demo`) on the first deploy. The seed is idempotent and skips when `demo` exists.
 1. Netlify → Site configuration → Environment variables: add the variables above.
 2. Deploy the branch. The Next.js runtime is detected automatically.
-3. Optional demo menu: run once from your machine
-   `DATABASE_URL="<url>" npm run db:seed` → creates `/m/demo`.
+3. Demo restaurant: created by the build (see above) from `scripts/demo/` (no network needed). To rebuild it
+   after editing the content, run `DATABASE_URL="<url>" npm run db:seed -- --reset` (this also deletes
+   the temporary demo visitor accounts).
 
 ## 4. After the first deploy
 - Register an account, create a restaurant, publish it and open `/m/<slug>` on a phone.

@@ -22,7 +22,7 @@ const CHART_DAYS = 14;
 const quickActionClass = buttonVariants({ variant: "secondary", className: "w-full justify-start" });
 
 export default async function DashboardOverviewPage() {
-  const { restaurant } = await requireRestaurant();
+  const { user, restaurant } = await requireRestaurant();
   const [counts, daily, totalViews] = await Promise.all([
     getOverviewCounts(restaurant.id),
     getDailyViews(restaurant.id, CHART_DAYS),
@@ -68,16 +68,19 @@ export default async function DashboardOverviewPage() {
         </div>
       )}
 
-      <OnboardingChecklist
-        progress={{
-          hasCategory: counts.categories.total > 0,
-          hasProduct: counts.products.total > 0,
-          hasLogo: restaurant.logoMediaId !== null,
-          isPublished: restaurant.isPublished,
-        }}
-      />
+      {/* A demo restaurant comes fully set up, so there is nothing to complete. */}
+      {!user.isAnonymous && (
+        <OnboardingChecklist
+          progress={{
+            hasCategory: counts.categories.total > 0,
+            hasProduct: counts.products.total > 0,
+            hasLogo: restaurant.logoMediaId !== null,
+            isPublished: restaurant.isPublished,
+          }}
+        />
+      )}
 
-      <div className="grid gap-8 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="flex flex-col gap-8 lg:col-span-2">
           <section aria-labelledby="views-heading" className="flex flex-col gap-4 sm:gap-6">
             <h2 id="views-heading" className="sr-only">
@@ -93,6 +96,7 @@ export default async function DashboardOverviewPage() {
                 <CardTitle>Son {CHART_DAYS} gün</CardTitle>
                 <CardDescription>
                   Menünüzün günlük görüntülenme sayısı. Yalnızca yayındaki menünün açılışları sayılır.
+                  {user.isAnonymous && " Demoda bu sayılar örnek veridir."}
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-4">

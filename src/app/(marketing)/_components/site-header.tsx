@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/app-shell/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { getSession } from "@/server/session";
+import { DemoButton } from "@/features/demo/components/demo-button";
 import { MobileMenu } from "./mobile-menu";
 
 export const NAV_LINKS = [
@@ -12,7 +13,7 @@ export const NAV_LINKS = [
 ] as const;
 
 /** Floating pill header (design-language §4): sticky, 12px from the top, blurred surface. */
-export async function SiteHeader() {
+export async function SiteHeader({ showDemo }: { showDemo: boolean }) {
   const session = await getSession().catch(() => null);
   const signedIn = Boolean(session);
 
@@ -48,14 +49,19 @@ export async function SiteHeader() {
               >
                 Giriş yap
               </Link>
-              <Link href={"/register" as Route} className={buttonVariants({ size: "sm" })}>
-                <span className="sm:hidden">Başla</span>
-                <span className="hidden sm:inline">Ücretsiz başla</span>
-                <span className="sr-only sm:hidden"> (ücretsiz)</span>
-              </Link>
+              {showDemo ? (
+                <DemoButton size="sm">
+                  <span className="sm:hidden">Demo</span>
+                  <span className="hidden sm:inline">Demoyu dene</span>
+                </DemoButton>
+              ) : (
+                <Link href={"/login" as Route} className={buttonVariants({ size: "sm", className: "md:hidden" })}>
+                  Giriş yap
+                </Link>
+              )}
             </>
           )}
-          <MobileMenu links={NAV_LINKS} signedIn={signedIn} />
+          <MobileMenu links={NAV_LINKS} signedIn={signedIn} showDemo={showDemo} />
         </div>
       </div>
     </header>
